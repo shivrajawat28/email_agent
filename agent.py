@@ -78,8 +78,7 @@ handler: Callable[[ModelRequest], ModelResponse]) -> ModelResponse:
 
 from langchain.agents.middleware import dynamic_prompt
 
-authenticated_prompt = """You are a helpful assistant that can check the inbox and send emails. 
-Your first step after authentication is to check the inbox."""
+authenticated_prompt = "You are a helpful assistant that can check the inbox and send emails. Your first step after authentication is to check the inbox."
 unauthenticated_prompt = "You are a helpful assistant that can authenticate users."
 
 @dynamic_prompt
@@ -124,5 +123,3 @@ response = agent.invoke(
     context=EmailContext(),
     config=config
 )
-
-print(response['messages'][-1].content)
